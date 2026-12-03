@@ -1,0 +1,47 @@
+# Compila Jax OTP Companion desde el repo privado (SoyElMadro/jax-otp) y publica el instalador acá,
+# junto con latest.json, que es lo que la app consulta para actualizarse sola.
+# Se dispara al subir un tag vX.Y.Z a este repo: compila ese mismo tag del repo privado.
+name: Publicar versión
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag del repo privado a compilar (ej. v2.0.1)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Código del repo privado (llave de solo lectura)
+        uses: actions/checkout@v4
+        with:
+          repository: SoyElMadro/jax-otp
+          ref: ${{ github.event.inputs.ref || github.ref_name }}
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          path: app
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: app
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: app
+          tagName: v__VERSION__
+          releaseName: "Jax OTP Companion v__VERSION__"
+          releaseBody: "Instalá con el .exe de abajo (Jax OTP Companion_…_x64-setup.exe). Si ya tenés la app, se actualiza sola: vas a ver el botón «Actualizar» arriba."
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true
