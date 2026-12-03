@@ -25,12 +25,24 @@ jobs:
           "commit=$($r.commit)" >> $env:GITHUB_OUTPUT
           "notes=$($r.notes)" >> $env:GITHUB_OUTPUT
       - name: Código del repo privado (llave de solo lectura)
-        uses: actions/checkout@v4
-        with:
-          repository: SoyElMadro/jax-otp
-          ref: ${{ steps.rel.outputs.commit }}
-          ssh-key: ${{ secrets.DEPLOY_KEY }}
-          path: app
+        shell: bash
+        env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          COMMIT: ${{ steps.rel.outputs.commit }}
+        run: |
+          mkdir -p ~/.ssh
+          # Limpia saltos de línea de Windows y asegura el salto final (si se pegó desde el Bloc de notas).
+          printf '%s\n' "$KEY" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          if ! head -1 ~/.ssh/deploy | grep -q 'BEGIN OPENSSH PRIVATE KEY'; then
+            echo "::error::El secreto DEPLOY_KEY no es la llave privada: tiene que empezar con -----BEGIN OPENSSH PRIVATE KEY----- (archivo jax-otp-deploy-key-privada.txt)."
+            exit 1
+          fi
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes"
+          git clone --filter=blob:none git@github.com:SoyElMadro/jax-otp.git app
+          git -C app checkout "$COMMIT"
+          rm -f ~/.ssh/deploy
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
