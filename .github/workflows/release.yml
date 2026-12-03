@@ -1,26 +1,34 @@
 # Compila Jax OTP Companion desde el repo privado (SoyElMadro/jax-otp) y publica el instalador acá,
 # junto con latest.json, que es lo que la app consulta para actualizarse sola.
-# Se dispara al subir un tag vX.Y.Z a este repo: compila ese mismo tag del repo privado.
+# Se dispara cuando cambia release.json ({version, commit, notes}): compila ese commit del repo privado
+# y crea el Release vX.Y.Z (GitHub crea el tag).
 name: Publicar versión
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: [release.json]
   workflow_dispatch:
-    inputs:
-      ref:
-        description: "Tag del repo privado a compilar (ej. v2.0.1)"
-        required: true
 permissions:
   contents: write
 jobs:
   windows:
     runs-on: windows-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rel
+      - name: Leer release.json
+        id: rel
+        shell: pwsh
+        run: |
+          $r = Get-Content rel/release.json -Raw | ConvertFrom-Json
+          "commit=$($r.commit)" >> $env:GITHUB_OUTPUT
+          "notes=$($r.notes)" >> $env:GITHUB_OUTPUT
       - name: Código del repo privado (llave de solo lectura)
         uses: actions/checkout@v4
         with:
           repository: SoyElMadro/jax-otp
-          ref: ${{ github.event.inputs.ref || github.ref_name }}
+          ref: ${{ steps.rel.outputs.commit }}
           ssh-key: ${{ secrets.DEPLOY_KEY }}
           path: app
       - uses: dtolnay/rust-toolchain@stable
@@ -41,7 +49,7 @@ jobs:
           projectPath: app
           tagName: v__VERSION__
           releaseName: "Jax OTP Companion v__VERSION__"
-          releaseBody: "Instalá con el .exe de abajo (Jax OTP Companion_…_x64-setup.exe). Si ya tenés la app, se actualiza sola: vas a ver el botón «Actualizar» arriba."
+          releaseBody: "${{ steps.rel.outputs.notes }}\n\nInstalá con el .exe de abajo (Jax OTP Companion_…_x64-setup.exe). Si ya tenés la app, se actualiza sola: vas a ver el botón «Actualizar» arriba."
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
