@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
-  "commit": "e3e4cad5fbbcacac36a48d0e896202ffdd260f66",
-  "notes": "Primera versión en Rust (Tauri): mucho más liviana y con actualizaciones automáticas desde la app."
+  "version": "2.1.0",
+  "commit": "e350e21dca0e09a27e58e2baae6f3982a5a23170",
+  "notes": "Zaahen jugable en top: runas, build, habilidades, plan, matchups y panel en vivo."
 }
