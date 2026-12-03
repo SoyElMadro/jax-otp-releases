@@ -1,5 +1,5 @@
 {
   "version": "2.0.0",
   "commit": "e3e4cad5fbbcacac36a48d0e896202ffdd260f66",
-  "notes": "Primera versión en Rust (Tauri): mucho más liviana y con actualizaciones automáticas."
+  "notes": "Primera versión en Rust (Tauri): mucho más liviana y con actualizaciones automáticas desde la app."
 }
