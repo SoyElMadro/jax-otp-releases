@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
-  "commit": "f66e36a3b1734e36656239cd4aca1fa5e3bd3c03",
-  "notes": "Draft: elige entre Jax y Zaahen según el rival, bans y tu historial; runas y build de Zaahen por rival."
+  "version": "2.3.0",
+  "commit": "00cdb1ec8648ff07af8ca2e593c434ab68adb67e",
+  "notes": "Yone mid como pick aparte: runas, build, plan y draft Yone o Jax en mid"
 }
