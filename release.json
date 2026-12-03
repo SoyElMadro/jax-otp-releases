@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
-  "commit": "e350e21dca0e09a27e58e2baae6f3982a5a23170",
-  "notes": "Zaahen jugable en top: runas, build, habilidades, plan, matchups y panel en vivo."
+  "version": "2.2.0",
+  "commit": "f66e36a3b1734e36656239cd4aca1fa5e3bd3c03",
+  "notes": "Draft: elige entre Jax y Zaahen según el rival, bans y tu historial; runas y build de Zaahen por rival."
 }
