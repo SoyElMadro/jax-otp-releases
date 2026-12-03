@@ -1,5 +1,5 @@
 {
-  "version": "2.3.1",
-  "commit": "0c267566c2e40640139716e32dc7705e33bbde46",
-  "notes": "Partida en vivo más robusta (TLS de Windows de respaldo, tu jugador aunque el Riot ID venga distinto), botón Diagnóstico y Buscar actualización"
+  "version": "2.4.0",
+  "commit": "b7ee28ba0332ddbbb0f2b0fda2cac854f270a86b",
+  "notes": "Modo partida completo en el segundo monitor (desde la pantalla de carga) y orden de habilidades por línea y rival"
 }
