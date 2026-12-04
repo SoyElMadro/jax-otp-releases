@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
-  "commit": "b7ee28ba0332ddbbb0f2b0fda2cac854f270a86b",
-  "notes": "Modo partida completo en el segundo monitor (desde la pantalla de carga) y orden de habilidades por línea y rival"
+  "version": "2.5.0",
+  "commit": "2adfa314aa231b78871bbe28bdb05edaaa0f1c51",
+  "notes": "Modo OTP: runas, summoners, build y orden de habilidades según los OTPs Diamond+ (dpm.lol), por rival"
 }
